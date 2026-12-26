@@ -1,0 +1,6 @@
+# Clean URLs (Cloudflare Pages) — /cars, /lease, /no-credit, /ev, /reviews
+/cars /cars.html 200
+/lease /lease.html 200
+/no-credit /no-credit.html 200
+/ev /ev.html 200
+/reviews /reviews.html 200

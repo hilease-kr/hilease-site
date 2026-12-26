@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.xn--oy2b27nt4dnpr.com/sitemap.xml
