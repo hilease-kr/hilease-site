@@ -648,7 +648,13 @@ topics.forEach(button=>button.addEventListener('click',()=>{
 <section id="advisor" aria-labelledby="advisor-title">
 <style id="hi-advisor-style">
 #advisor{padding:0 0 78px}
-#advisor .hi-advisor{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 28px;border:1.5px solid #d6e2f1;border-radius:18px;background:linear-gradient(135deg,#f4f8ff,#fff);box-shadow:0 8px 22px rgba(12,44,96,.05)}
+#advisor .hi-advisor-card{display:block;width:100%;max-width:520px;height:auto;justify-self:center;border-radius:12px;box-shadow:0 4px 18px rgba(12,44,96,.1)}
+@media(min-width:801px){
+ #advisor .hi-advisor-card{grid-row:1 / 3}
+ #advisor .hi-advisor-main{align-self:end}
+ #advisor .hi-advisor .hi-advisor-side{align-self:start;flex-direction:row;flex-wrap:wrap}
+}
+#advisor .hi-advisor{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center;gap:16px 28px;padding:26px 28px;border:1.5px solid #d6e2f1;border-radius:18px;background:linear-gradient(135deg,#f4f8ff,#fff);box-shadow:0 8px 22px rgba(12,44,96,.05)}
 #advisor .hi-advisor-kicker{display:inline-block;padding:5px 10px;border-radius:999px;background:#e3eeff;color:#1253c5;font-size:.78rem;font-weight:750;letter-spacing:.04em}
 #advisor h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:clamp(1.5rem,2.2vw,1.9rem);letter-spacing:-.05em;color:#111f34}
 #advisor h2 small{font-size:.5em;font-weight:650;color:#526176;letter-spacing:-.02em}
@@ -659,7 +665,7 @@ topics.forEach(button=>button.addEventListener('click',()=>{
 #advisor .apply{padding:13px 18px;font-size:.98rem}
 @media(max-width:800px){
  #advisor{padding:0 0 50px}
- #advisor .hi-advisor{flex-direction:column;align-items:stretch;gap:14px;padding:18px 16px;border-radius:14px}
+ #advisor .hi-advisor{grid-template-columns:minmax(0,1fr);align-items:stretch;gap:14px;padding:18px 16px;border-radius:14px}
  #advisor h2{font-size:1.4rem;margin-top:8px}
  #advisor .hi-advisor-main p{font-size:.9rem}
  #advisor .hi-advisor-side{flex-direction:row;gap:8px}
@@ -669,6 +675,7 @@ topics.forEach(button=>button.addEventListener('click',()=>{
 </style>
 <div class="wrap">
   <div class="hi-advisor">
+    <img class="hi-advisor-card" src="/images/hilease-advisor-card.webp" width="1681" height="936" loading="lazy" decoding="async" alt="하이리스 이성근 명함 · 신차, 중고차, 리스, 장기렌트 · 하이리스.com · 인스타그램 @hi_lease_">
     <div class="hi-advisor-main">
       <span class="hi-advisor-kicker">상담 담당</span>
       <h2 id="advisor-title">이성근 <small>하이리스 상담 담당</small></h2>
