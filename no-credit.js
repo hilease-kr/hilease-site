@@ -89,8 +89,7 @@
   const chips=el('div','nc-chips');
   if(v.category)chips.append(el('span','nc-chip nc-cat',v.category));
   if(v.category_sub)chips.append(el('span','nc-chip nc-cat',v.category_sub));
-  const available = v.state === '계약가능';
-  chips.append(el('span', 'nc-chip nc-state ' + (available ? 'state-available' : 'state-waiting'), available ? '계약 가능' : '상품 대기'));
+  if (v.state === '계약가능') chips.append(el('span', 'nc-chip nc-state state-available', '계약 가능'));
   body.append(chips);
 
   body.append(el('p','nc-meta',[v.year?v.year+'년식':'',v.origin,v.plate].filter(Boolean).join(' · ')));
