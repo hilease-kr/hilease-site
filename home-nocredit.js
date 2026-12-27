@@ -41,8 +41,6 @@
   u.searchParams.set('vehicle', vehicleText(v));
   return u.href;
  }
- const stateClass = s => ({ '계약가능': 'state-available', '상품대기': 'state-waiting', '계약중': 'state-contract' }[s] || 'state-waiting');
- const stateLabel = s => ({ '상품대기': '입고 대기' }[s] || s || '');
  const badgeClass = b => ({ '무보증': 'b-none', '분납가능': 'b-installment' }[b] || 'b-age');
 
  function card(v) {
@@ -69,7 +67,7 @@
   const chips = el('div', 'nc-chips');
   if (v.category) chips.append(el('span', 'nc-chip nc-cat', v.category));
   if (v.category_sub) chips.append(el('span', 'nc-chip nc-cat', v.category_sub));
-  if (v.state) chips.append(el('span', 'nc-chip nc-state ' + stateClass(v.state), stateLabel(v.state)));
+  chips.append(el('span','nc-chip nc-state state-available','계약 가능'));
   body.append(chips);
 
   body.append(el('p', 'nc-meta', [v.year ? v.year + '년식' : '', v.plate].filter(Boolean).join(' · ')));
@@ -107,15 +105,13 @@
  function askWish() {
   if (typeof window.hiOpenConsult === 'function') window.hiOpenConsult('', 'state_nocredit');
  }
- /* 4종 상태 UI: 로딩 / 실제 재고 없음 / 연동 오류 / 입고 대기 */
  function stateBox(kind, title, desc, actions) {
   const box = el('div', 'hi-state is-' + kind);
   box.setAttribute('role', 'status');
   const badge = el('span', 'hi-state-badge');
   if (kind === 'loading') { badge.append(el('i', 'hi-spin'), '로딩'); }
-  else if (kind === 'empty') badge.textContent = '실제 재고 없음';
+  else if (kind === 'empty') badge.textContent = '검색 결과';
   else if (kind === 'error') badge.textContent = '연동 오류';
-  else badge.textContent = '입고 대기';
   box.append(badge, el('strong', 'hi-state-title', title));
   if (desc) box.append(el('p', null, desc));
   if (actions && actions.length) {
@@ -132,8 +128,6 @@
   root.replaceChildren(stateBox(kind, title, desc, actions));
  }
  function rank(a, b) {
-  const av = (a.state === '계약가능' ? 0 : 1) - (b.state === '계약가능' ? 0 : 1);
-  if (av) return av;
   const im = (a.image_url ? 0 : 1) - (b.image_url ? 0 : 1);
   if (im) return im;
   const t = String(b.last_modified_at || '').localeCompare(String(a.last_modified_at || ''));
@@ -146,23 +140,15 @@
    const res = await fetch('/no-credit-data.json', { cache: 'no-store' });
    if (!res.ok) throw Error(String(res.status));
    const data = await res.json();
-   const list = (Array.isArray(data.vehicles) ? data.vehicles : []).filter(v => v && v.plate);
-   if (allLink) allLink.textContent = '전체 ' + nf(Number(data.total) || list.length) + '대 보기 ＋';
+   const list = (Array.isArray(data.vehicles) ? data.vehicles : []).filter(v => v && v.plate && v.state === '계약가능');
+   if (allLink) allLink.textContent = '전체 ' + nf(list.length) + '대 보기 ＋';
    list.sort(rank);
    const top = list.slice(0, 4);
    if (!top.length) {
-    showState('empty', '지금은 등록된 무심사렌트 재고가 없어요', '원하는 차량을 남겨 주시면 가능한 조건을 찾아드려요.', [
-     { label: '원하는 차량 상담받기', kind: 'primary', onClick: askWish },
-     { label: '무심사렌트 전체 보기 →', href: '/no-credit' }
-    ]);
+    root.closest('section').hidden = true;
     return;
    }
    const frag = document.createDocumentFragment();
-   if (top.every(v => v.state === '상품대기')) {
-    frag.append(stateBox('waiting', '지금 보이는 매물은 모두 입고 대기 상태예요', '입고 일정과 계약 가능 여부는 상담 시 확인해 주세요.', [
-     { label: '원하는 차량 상담받기', kind: 'primary', onClick: askWish }
-    ]));
-   }
    top.forEach(v => frag.append(card(v)));
    root.replaceChildren(frag);
   } catch (e) {

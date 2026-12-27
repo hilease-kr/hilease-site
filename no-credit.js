@@ -41,22 +41,18 @@
   if(!q.get('utm_content'))dest.searchParams.set('utm_content','car_'+v.id);
   return dest.href;
  }
- const stateClass=s=>({'계약가능':'state-available','상품대기':'state-waiting','계약중':'state-contract'}[s]||'state-waiting');
- const stateLabel=s=>({'상품대기':'입고 대기'}[s]||s||'');
  const badgeClass=b=>({'무보증':'b-none','분납가능':'b-installment'}[b]||'b-age');
  const hasRows=v=>Array.isArray(v.price_rows)&&v.price_rows.length>0;
  const minRent=v=>hasRows(v)?Math.min(...v.price_rows.map(r=>r.monthly_rent)):null;
  const minDep=v=>hasRows(v)?Math.min(...v.price_rows.map(r=>r.deposit)):null;
  const LATEST=(a,b)=>String(b.last_modified_at||'').localeCompare(String(a.last_modified_at||''))||b.id-a.id;
 
- /* 공통 4종 상태 UI: 로딩 / 실제 재고 없음 / 연동 오류 / 입고 대기 */
  function stateBox(kind,title,desc,actions){
   const box=el('div','hi-state is-'+kind);box.setAttribute('role','status');
   const badge=el('span','hi-state-badge');
   if(kind==='loading'){badge.append(el('i','hi-spin'),'로딩');}
-  else if(kind==='empty')badge.textContent='실제 재고 없음';
+  else if(kind==='empty')badge.textContent='검색 결과';
   else if(kind==='error')badge.textContent='연동 오류';
-  else badge.textContent='입고 대기';
   box.append(badge,el('strong','hi-state-title',title));
   if(desc)box.append(el('p',null,desc));
   if(actions&&actions.length){
@@ -93,7 +89,7 @@
   const chips=el('div','nc-chips');
   if(v.category)chips.append(el('span','nc-chip nc-cat',v.category));
   if(v.category_sub)chips.append(el('span','nc-chip nc-cat',v.category_sub));
-  if(v.state)chips.append(el('span','nc-chip nc-state '+stateClass(v.state),stateLabel(v.state)));
+  chips.append(el('span','nc-chip nc-state state-available','계약 가능'));
   body.append(chips);
 
   body.append(el('p','nc-meta',[v.year?v.year+'년식':'',v.origin,v.plate].filter(Boolean).join(' · ')));
@@ -145,7 +141,6 @@
   if(space(f.q.value))out.push(space(f.q.value));
   if(f.category.value)out.push(f.category.value);
   if(f.badge.value)out.push(f.badge.value);
-  if(f.state.value)out.push(stateLabel(f.state.value));
   if(f.brand.value)out.push(f.brand.value);
   const rmin=fnum(f.rent_min.value),rmax=fnum(f.rent_max.value),dmax=fnum(f.deposit_max.value);
   if(rmin!=null&&rmax!=null)out.push('월 '+rmin+'~'+rmax+'만원');
@@ -157,12 +152,11 @@
  function filtered(){
   const f=form.elements;
   const kw=space(f.q.value).toLowerCase().replace(/\s+/g,'');
-  const cat=f.category.value,badge=f.badge.value,st=f.state.value,brand=f.brand.value;
+  const cat=f.category.value,badge=f.badge.value,brand=f.brand.value;
   const rmin=fnum(f.rent_min.value),rmax=fnum(f.rent_max.value),dmax=fnum(f.deposit_max.value);
   const hasRangeFilter=rmin!=null||rmax!=null||dmax!=null;
   let list=all.filter(v=>{
    if(cat&&v.category!==cat)return false;
-   if(st&&v.state!==st)return false;
    if(badge&&!(v.badges||[]).includes(badge))return false;
    if(brand&&v.brand!==brand)return false;
    if(kw){
@@ -202,10 +196,16 @@
   cars.replaceChildren();pages.replaceChildren();
   if(!all)return;
   const list=filtered();
-  count.textContent=list.length?'총 '+list.length+'대':'조건에 맞는 매물이 없습니다.';
+  count.textContent='계약 가능 '+list.length+'대';
   if(!list.length){
+   if(!all.length){
+    showState('empty','현재 계약 가능한 차량이 없어요','원하시는 차종을 남겨 주시면 가능한 조건을 확인해 드려요.',[
+     {label:'원하는 차량 상담받기',kind:'primary',onClick:()=>{if(window.hiOpenConsult)window.hiOpenConsult('','find_car_nocredit');}}
+    ]);
+    return;
+   }
    const summary=filterSummary();
-   showState('empty','원하는 차량 찾아드리기',(summary?'검색 조건: '+summary+'\n':'')+'지금은 조건에 맞는 실제 재고가 없어요. 원하시는 차량을 남겨 주시면 가능한 조건을 찾아 연락드려요.',[
+   showState('empty','원하는 차량 찾아드리기',(summary?'검색 조건: '+summary+'\n':'')+'조건에 맞는 계약 가능 차량이 없어요. 원하시는 차량을 남겨 주시면 가능한 조건을 찾아 연락드려요.',[
     {label:'원하는 차량 상담받기',kind:'primary',onClick:()=>{if(window.hiOpenConsult)window.hiOpenConsult(summary||'','find_car_nocredit');}},
     {label:'필터 초기화',onClick:()=>{form.reset();load(1);}}
    ]);
@@ -214,11 +214,6 @@
   const total=Math.ceil(list.length/PAGE);
   const at=Math.min(Math.max(1,p),total);
   const frag=document.createDocumentFragment();
-  if(list.every(v=>v.state==='상품대기')){
-   frag.append(stateBox('waiting','지금 조건의 매물은 모두 입고 대기 상태예요','입고 일정과 계약 가능 여부는 상담 시 확인해 주세요. 원하는 차량을 남겨 주시면 먼저 안내해 드려요.',[
-    {label:'원하는 차량 상담받기',kind:'primary',onClick:()=>{if(window.hiOpenConsult)window.hiOpenConsult(filterSummary()||'','find_car_nocredit');}}
-   ]));
-  }
   list.slice((at-1)*PAGE,at*PAGE).forEach(v=>frag.append(card(v)));
   cars.append(frag);
   if(total>1){
@@ -245,7 +240,7 @@
    const res=await fetch('/no-credit-data.json',{cache:'no-store'});
    if(!res.ok)throw Error(String(res.status));
    const data=await res.json();
-   all=Array.isArray(data.vehicles)?data.vehicles:[];
+   all=(Array.isArray(data.vehicles) ? data.vehicles : []).filter(v => v && v.plate && v.state === '계약가능');
    const brand=form.elements.brand;
    if(brand.options.length===1){
     const counts={};for(const v of all)counts[v.brand]=(counts[v.brand]||0)+1;
