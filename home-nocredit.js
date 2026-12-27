@@ -1,4 +1,4 @@
-/* Hi-Lease 홈 — 무심사렌트 미리보기 (상위 4대) */
+/* Hi-Lease 홈 — 무심사렌트 미리보기 (무작위 4대) */
 (() => {
  const root = document.querySelector('#hi-nc-grid');
  if (!root) return;
@@ -127,12 +127,20 @@
  function showState(kind, title, desc, actions) {
   root.replaceChildren(stateBox(kind, title, desc, actions));
  }
- function rank(a, b) {
-  if (a.state !== b.state) return a.state === '계약가능' ? -1 : 1;
-  const im = (a.image_url ? 0 : 1) - (b.image_url ? 0 : 1);
-  if (im) return im;
-  const t = String(b.last_modified_at || '').localeCompare(String(a.last_modified_at || ''));
-  return t || (b.id || 0) - (a.id || 0);
+ function pickPreview(items) {
+  const key = 'hi:preview:rent';
+  let previous = new Set();
+  try { previous = new Set(JSON.parse(sessionStorage.getItem(key) || '[]')); } catch {}
+  const pool = [...new Map(items.map(v => [v.plate, v])).values()];
+  for (let i = pool.length - 1; i > 0; i--) {
+   const j = Math.floor(Math.random() * (i + 1));
+   [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  // Keep the shuffled order within each group, with fresh photos first.
+  const priority = v => (previous.has(v.plate) ? 2 : 0) + (v.image_url ? 0 : 1);
+  const top = pool.sort((a, b) => priority(a) - priority(b)).slice(0, 4);
+  try { sessionStorage.setItem(key, JSON.stringify(top.map(v => v.plate))); } catch {}
+  return top;
  }
  async function boot() {
   root.setAttribute('aria-busy', 'true');
@@ -143,8 +151,7 @@
    const data = await res.json();
    const list = (Array.isArray(data.vehicles) ? data.vehicles : []).filter(v => v && v.plate && (v.state === '계약가능' || v.state === '상품대기'));
    if (allLink) allLink.textContent = '전체 ' + nf(list.length) + '대 보기 ＋';
-   list.sort(rank);
-   const top = list.slice(0, 4);
+   const top = pickPreview(list);
    if (!top.length) {
     root.closest('section').hidden = true;
     return;

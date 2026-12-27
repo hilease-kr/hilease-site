@@ -1,4 +1,4 @@
-/* Hi-Lease 홈 — 추천 매물 (현대캐피탈 전용 중고차리스, /lease-data.json 상위 6대) */
+/* Hi-Lease 홈 — 추천 매물 (현대캐피탈 전용 중고차리스, /lease-data.json 무작위 6대) */
 (() => {
  const list = document.querySelector('#list');
  if (!list) return;
@@ -98,6 +98,21 @@
  function askWish() {
   if (typeof window.hiOpenConsult === 'function') window.hiOpenConsult('', 'state_stock');
  }
+ function pickPreview(items) {
+  const key = 'hi:preview:lease';
+  let previous = new Set();
+  try { previous = new Set(JSON.parse(sessionStorage.getItem(key) || '[]')); } catch {}
+  const pool = [...new Map(items.map(v => [v.id, v])).values()];
+  for (let i = pool.length - 1; i > 0; i--) {
+   const j = Math.floor(Math.random() * (i + 1));
+   [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  // Keep the shuffled order within each group, with fresh photos first.
+  const priority = v => (previous.has(v.id) ? 2 : 0) + (v.image ? 0 : 1);
+  const top = pool.sort((a, b) => priority(a) - priority(b)).slice(0, 6);
+  try { sessionStorage.setItem(key, JSON.stringify(top.map(v => v.id))); } catch {}
+  return top;
+ }
  async function boot() {
   list.setAttribute('aria-busy', 'true');
   stateBox('loading', '현대캐피탈 전용 추천 매물을 불러오는 중입니다.', '잠시만 기다려 주세요.');
@@ -113,8 +128,7 @@
      check.textContent = '매물 확인 ' + when.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' (한국 시간)';
     }
    }
-   all.sort((a, b) => (b.listed || 0) - (a.listed || 0) || (a.id < b.id ? 1 : a.id > b.id ? -1 : 0));
-   const top = all.slice(0, 6);
+   const top = pickPreview(all);
    if (!top.length) {
     stateBox('empty', '지금은 표시할 실제 재고가 없어요', '현대캐피탈 전용 매물이 준비되면 다시 확인해 주세요. 원하시는 차량을 남겨 주시면 가능한 조건을 찾아드려요.', [
      { label: '원하는 차량 상담받기', kind: 'primary', onClick: askWish },
