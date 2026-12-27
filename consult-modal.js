@@ -22,6 +22,7 @@
   if(!sessionId){ sessionId = "s_" + makeId(); try{ sessionStorage.setItem(SESSION_KEY, sessionId); }catch(e){} }
   var landingPath = location.pathname + location.search;
   var pageParams = new URLSearchParams(location.search);
+  var activeUtm = null;
   var IS_TEST = pageParams.get("hi_test") === "1" || !/(^|\.)xn--oy2b27nt4dnpr\.com$/.test(location.hostname);
   function defaultCampaignName(){
     if(location.pathname.indexOf("no-credit") !== -1) return "no_credit_rent";
@@ -35,10 +36,10 @@
         eventType: eventType,
         eventId: "ev_" + makeId(),
         sessionId: sessionId,
-        campaign: pageParams.get("utm_campaign") || defaultCampaignName(),
-        source: pageParams.get("utm_source") || "hilease",
-        medium: pageParams.get("utm_medium") || "website",
-        content: pageParams.get("utm_content") || "",
+        campaign: (activeUtm && activeUtm.utm_campaign) || pageParams.get("utm_campaign") || defaultCampaignName(),
+        source: (activeUtm && activeUtm.utm_source) || pageParams.get("utm_source") || "hilease",
+        medium: (activeUtm && activeUtm.utm_medium) || pageParams.get("utm_medium") || "website",
+        content: (activeUtm && activeUtm.utm_content) || pageParams.get("utm_content") || "",
         landingPath: landingPath,
         occurredAt: new Date().toISOString(),
         isTest: IS_TEST
@@ -247,7 +248,7 @@ body:has(dialog[open]) #hi-sticky,html.hi-dialog-open #hi-sticky{display:none}
     var moreBtn = document.getElementById("hic-more");
     var privacyOpenBtn = document.getElementById("hic-privacy-open");
     var privacy = document.getElementById("hi-privacy");
-    if(privacy && privacyOpenBtn) privacyOpenBtn.hidden = false;
+    if(privacyOpenBtn) privacyOpenBtn.hidden = false;
 
     var state = { leadId: "", sending: false, trigger: "", utm: null, started: false, submitted: false };
     var ABANDON_KEY = "hi_ev_abandon_sent_" + sessionId;
@@ -262,7 +263,7 @@ body:has(dialog[open]) #hi-sticky,html.hi-dialog-open #hi-sticky{display:none}
       if(href){
         try{
           var u = new URL(href, location.href);
-          for(var j in out){ if(u.searchParams.get(j)) out[j] = u.searchParams.get(j); }
+          for(var j in out){ if(!out[j] && u.searchParams.get(j)) out[j] = u.searchParams.get(j); }
         }catch(e){}
       }
       if(!out.utm_source) out.utm_source = "hilease";
@@ -310,8 +311,18 @@ body:has(dialog[open]) #hi-sticky,html.hi-dialog-open #hi-sticky{display:none}
     }
 
     function openPrivacy(){
-      if(!privacy) return;
       closeMenu();
+      if(!privacy){
+        var opened = null;
+        try{ opened = window.open('/#hi-privacy', '_blank'); }catch(e){}
+        if(opened){ try{ opened.opener = null; }catch(e){} }
+        else{
+          var a = document.createElement('a');
+          a.href = '/#hi-privacy'; a.target = '_blank'; a.rel = 'noopener';
+          document.body.appendChild(a); a.click(); a.remove();
+        }
+        return;
+      }
       if(typeof privacy.showModal === "function"){ if(!privacy.open) privacy.showModal(); }
       else privacy.setAttribute("open", "");
       syncDialogState();
@@ -320,6 +331,7 @@ body:has(dialog[open]) #hi-sticky,html.hi-dialog-open #hi-sticky{display:none}
     function openConsult(vehicle, trigger, href){
       state.trigger = trigger || "header";
       state.utm = utmFrom(href, state.trigger);
+      activeUtm = state.utm;
       state.leadId = "";
       state.sending = false;
       state.started = false;

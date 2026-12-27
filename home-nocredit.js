@@ -36,7 +36,7 @@
   const u = new URL(CONSULT);
   u.searchParams.set('utm_source', incoming.get('utm_source') || 'hilease');
   u.searchParams.set('utm_medium', incoming.get('utm_medium') || 'website');
-  u.searchParams.set('utm_campaign', 'no_credit_rent');
+  u.searchParams.set('utm_campaign', incoming.get('utm_campaign') || 'no_credit_rent');
   u.searchParams.set('utm_content', incoming.get('utm_content') || ('car_' + v.id));
   u.searchParams.set('vehicle', vehicleText(v));
   return u.href;
