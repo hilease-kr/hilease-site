@@ -84,10 +84,11 @@
         var eventID = (params && params.eventID) || ("lead_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8));
         var data = {};
         if(params) for(var k in params){ if(k !== "eventID") data[k] = params[k]; }
-        if(digits.length >= 10){
-          var cc = digits.charAt(0) === "0" ? "82" + digits.slice(1) : digits;
-          window.fbq("init", window.HI_LEASE_PIXEL_ID, {ph: cc});
-        }
+        // ph advanced matching paused per privacy review (2026-12-27)
+        // if(digits.length >= 10){
+        //   var cc = digits.charAt(0) === "0" ? "82" + digits.slice(1) : digits;
+        //   window.fbq("init", window.HI_LEASE_PIXEL_ID, {ph: cc});
+        // }
         window.fbq("track", "Lead", data, {eventID: eventID});
       }catch(e){}
     };
@@ -437,7 +438,7 @@ body:has(dialog[open]) #hi-sticky,html.hi-dialog-open #hi-sticky{display:none}
       }).then(function(res){
         return res.json().catch(function(){ return {}; }).then(function(data){ return { ok: res.ok, data: data }; });
       }).then(function(result){
-        if(!result.ok || (result.data && result.data.success === false)){
+        if(!result.ok || !result.data || result.data.success !== true){
           sendEvent("FormError", { errorCode: "SERVER_ERROR", triggerLocation: state.trigger });
           var srvErr = new Error((result.data && result.data.error) || "상담 신청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.");
           srvErr.hiTracked = true;

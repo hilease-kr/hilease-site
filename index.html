@@ -819,10 +819,11 @@ document.querySelectorAll('#cases a').forEach(a=>{const u=new URL(a.href);q.forE
       var eventID = (params && params.eventID) || ("lead_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8));
       var data = {};
       if(params) for(var k in params){ if(k !== "eventID") data[k] = params[k]; }
-      if(digits.length >= 10){
-        var cc = digits.charAt(0) === "0" ? "82" + digits.slice(1) : digits;
-        window.fbq("init", window.HI_LEASE_PIXEL_ID, {ph: cc});
-      }
+      // ph advanced matching paused per privacy review (2026-12-27)
+      // if(digits.length >= 10){
+      //   var cc = digits.charAt(0) === "0" ? "82" + digits.slice(1) : digits;
+      //   window.fbq("init", window.HI_LEASE_PIXEL_ID, {ph: cc});
+      // }
       window.fbq("track", "Lead", data, {eventID: eventID});
     }catch(e){}
   };
@@ -853,5 +854,5 @@ document.querySelectorAll('#cases a').forEach(a=>{const u=new URL(a.href);q.forE
  #advisor{padding-top:11px!important;padding-bottom:11px!important}
 }
 </style>
-<script src="/consult-modal.js?v=7"></script>
+<script src="/consult-modal.js?v=8"></script>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a700a6eec87fc8da',t:'MTc5ODI5NDA0OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a700a6eec87fc8da',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
