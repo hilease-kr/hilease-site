@@ -67,7 +67,8 @@
   const chips = el('div', 'nc-chips');
   if (v.category) chips.append(el('span', 'nc-chip nc-cat', v.category));
   if (v.category_sub) chips.append(el('span', 'nc-chip nc-cat', v.category_sub));
-  chips.append(el('span','nc-chip nc-state state-available','계약 가능'));
+  const available = v.state === '계약가능';
+  chips.append(el('span', 'nc-chip nc-state ' + (available ? 'state-available' : 'state-waiting'), available ? '계약 가능' : '상품 대기'));
   body.append(chips);
 
   body.append(el('p', 'nc-meta', [v.year ? v.year + '년식' : '', v.plate].filter(Boolean).join(' · ')));
@@ -128,6 +129,7 @@
   root.replaceChildren(stateBox(kind, title, desc, actions));
  }
  function rank(a, b) {
+  if (a.state !== b.state) return a.state === '계약가능' ? -1 : 1;
   const im = (a.image_url ? 0 : 1) - (b.image_url ? 0 : 1);
   if (im) return im;
   const t = String(b.last_modified_at || '').localeCompare(String(a.last_modified_at || ''));
@@ -140,7 +142,7 @@
    const res = await fetch('/no-credit-data.json', { cache: 'no-store' });
    if (!res.ok) throw Error(String(res.status));
    const data = await res.json();
-   const list = (Array.isArray(data.vehicles) ? data.vehicles : []).filter(v => v && v.plate && v.state === '계약가능');
+   const list = (Array.isArray(data.vehicles) ? data.vehicles : []).filter(v => v && v.plate && (v.state === '계약가능' || v.state === '상품대기'));
    if (allLink) allLink.textContent = '전체 ' + nf(list.length) + '대 보기 ＋';
    list.sort(rank);
    const top = list.slice(0, 4);

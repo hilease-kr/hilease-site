@@ -89,7 +89,8 @@
   const chips=el('div','nc-chips');
   if(v.category)chips.append(el('span','nc-chip nc-cat',v.category));
   if(v.category_sub)chips.append(el('span','nc-chip nc-cat',v.category_sub));
-  chips.append(el('span','nc-chip nc-state state-available','계약 가능'));
+  const available = v.state === '계약가능';
+  chips.append(el('span', 'nc-chip nc-state ' + (available ? 'state-available' : 'state-waiting'), available ? '계약 가능' : '상품 대기'));
   body.append(chips);
 
   body.append(el('p','nc-meta',[v.year?v.year+'년식':'',v.origin,v.plate].filter(Boolean).join(' · ')));
@@ -196,16 +197,16 @@
   cars.replaceChildren();pages.replaceChildren();
   if(!all)return;
   const list=filtered();
-  count.textContent='계약 가능 '+list.length+'대';
+  count.textContent='총 '+list.length+'대';
   if(!list.length){
    if(!all.length){
-    showState('empty','현재 계약 가능한 차량이 없어요','원하시는 차종을 남겨 주시면 가능한 조건을 확인해 드려요.',[
+    showState('empty','현재 표시할 차량이 없어요','원하시는 차종을 남겨 주시면 가능한 조건을 확인해 드려요.',[
      {label:'원하는 차량 상담받기',kind:'primary',onClick:()=>{if(window.hiOpenConsult)window.hiOpenConsult('','find_car_nocredit');}}
     ]);
     return;
    }
    const summary=filterSummary();
-   showState('empty','원하는 차량 찾아드리기',(summary?'검색 조건: '+summary+'\n':'')+'조건에 맞는 계약 가능 차량이 없어요. 원하시는 차량을 남겨 주시면 가능한 조건을 찾아 연락드려요.',[
+   showState('empty','원하는 차량 찾아드리기',(summary?'검색 조건: '+summary+'\n':'')+'조건에 맞는 차량이 없어요. 원하시는 차량을 남겨 주시면 가능한 조건을 찾아 연락드려요.',[
     {label:'원하는 차량 상담받기',kind:'primary',onClick:()=>{if(window.hiOpenConsult)window.hiOpenConsult(summary||'','find_car_nocredit');}},
     {label:'필터 초기화',onClick:()=>{form.reset();load(1);}}
    ]);
@@ -240,7 +241,7 @@
    const res=await fetch('/no-credit-data.json',{cache:'no-store'});
    if(!res.ok)throw Error(String(res.status));
    const data=await res.json();
-   all=(Array.isArray(data.vehicles) ? data.vehicles : []).filter(v => v && v.plate && v.state === '계약가능');
+   all=(Array.isArray(data.vehicles) ? data.vehicles : []).filter(v => v && v.plate && (v.state === '계약가능' || v.state === '상품대기'));
    const brand=form.elements.brand;
    if(brand.options.length===1){
     const counts={};for(const v of all)counts[v.brand]=(counts[v.brand]||0)+1;
