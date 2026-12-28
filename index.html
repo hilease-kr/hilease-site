@@ -670,7 +670,7 @@ topics.forEach(button=>button.addEventListener('click',()=>{
 #advisor .hi-license-title{color:#1253c5;font-size:.95rem;font-weight:750;line-height:1.45;letter-spacing:-.02em}
 #advisor .hi-license-no{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:#111f34;font-size:1rem;font-weight:650;line-height:1.45}
 #advisor .hi-license-no b{font-weight:800;letter-spacing:.01em;font-variant-numeric:tabular-nums}
-#advisor .hi-license-copy{display:inline-flex;align-items:center;justify-content:center;min-width:56px;padding:4px 10px;border:1px solid #cdd9e7;border-radius:7px;background:#fff;color:#0d3b8f;font:650 .78rem/1.35 P,sans-serif;letter-spacing:-.01em;transition:background .15s,border-color .15s,color .15s}
+#advisor .hi-license-copy{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:56px;padding:4px 10px;white-space:nowrap;border:1px solid #cdd9e7;border-radius:7px;background:#fff;color:#0d3b8f;font:650 .78rem/1.35 P,sans-serif;letter-spacing:-.01em;transition:background .15s,border-color .15s,color .15s}
 #advisor .hi-license-copy:hover{border-color:#1766ed;background:#eef5ff}
 #advisor .hi-license-copy:focus-visible{outline:2px solid #1766ed;outline-offset:2px}
 #advisor .hi-license-copy.is-copied{border-color:#1766ed;background:#1766ed;color:#fff}
@@ -709,7 +709,7 @@ topics.forEach(button=>button.addEventListener('click',()=>{
   <div class="hi-license" role="note" aria-label="여신금융협회 등록 정보">
     <div class="hi-license-info">
       <p class="hi-license-title">여신금융협회 등록 리스·할부 모집인 · 리스·할부사 10곳 이상 등록</p>
-      <p class="hi-license-no">이성근 · 등록번호 <b>10-00013479</b><button type="button" class="hi-license-copy" data-copy="10-00013479" aria-live="polite">복사</button></p>
+      <p class="hi-license-no">이성근 · 등록번호 <b>10-00013479</b><button type="button" class="hi-license-copy" data-copy="00013479" title="조회용 등록번호 뒷자리 8자리 복사" aria-live="polite">복사</button></p>
     </div>
     <a class="hi-license-link" href="https://loanconsultant.or.kr/loan_main.do" target="_blank" rel="noopener noreferrer">협회에서 직접 조회하기</a>
   </div>
@@ -719,7 +719,7 @@ topics.forEach(button=>button.addEventListener('click',()=>{
 (()=>{
   const btn=document.querySelector('.hi-license-copy');if(!btn)return;
   const label=btn.textContent;let t;
-  const done=()=>{btn.textContent='복사됨';btn.classList.add('is-copied');clearTimeout(t);t=setTimeout(()=>{btn.textContent=label;btn.classList.remove('is-copied')},1600)};
+  const done=()=>{btn.textContent='8자리 복사됨';btn.classList.add('is-copied');clearTimeout(t);t=setTimeout(()=>{btn.textContent=label;btn.classList.remove('is-copied')},1600)};
   const fallback=text=>{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);return ok};
   btn.addEventListener('click',()=>{const text=btn.dataset.copy;if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done).catch(()=>{if(fallback(text))done()})}else if(fallback(text))done()});
 })();
