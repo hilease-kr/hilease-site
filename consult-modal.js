@@ -289,7 +289,7 @@ body:has(dialog[open]) #hi-sticky,html.hi-dialog-open #hi-sticky{display:none}
       out.set("utm_campaign", state.utm.utm_campaign || "brand_site");
       out.set("utm_content", state.utm.utm_content || state.trigger || "header");
       if(vehicle) out.set("vehicle", vehicle);
-      return CONSULT_BASE + "?" + out.toString();
+      return CONSULT_BASE + "?standalone=1&" + out.toString();
     }
 
     function closeMenu(){
@@ -329,7 +329,7 @@ body:has(dialog[open]) #hi-sticky,html.hi-dialog-open #hi-sticky{display:none}
       syncDialogState();
     }
 
-    function openConsult(vehicle, trigger, href){
+    function openConsult(vehicle, trigger, href, automatic){
       state.trigger = trigger || "header";
       state.utm = utmFrom(href, state.trigger);
       activeUtm = state.utm;
@@ -354,7 +354,7 @@ body:has(dialog[open]) #hi-sticky,html.hi-dialog-open #hi-sticky{display:none}
       else dialog.setAttribute("open", "");
       syncDialogState();
       window.hiTrackEvent("FormOpen", { content_name: state.trigger });
-      sendEvent("CtaClick", { triggerLocation: state.trigger, vehicleLabel: String(vehicle || "").slice(0, 80) });
+      if(!automatic) sendEvent("CtaClick", { triggerLocation: state.trigger, vehicleLabel: String(vehicle || "").slice(0, 80) });
       sendEvent("FormOpen", { triggerLocation: state.trigger, vehicleLabel: String(vehicle || "").slice(0, 80) });
       if(vehicle) window.hiTrackVehicleView(vehicle, state.trigger);
       dialog.scrollTop = 0;
@@ -363,6 +363,16 @@ body:has(dialog[open]) #hi-sticky,html.hi-dialog-open #hi-sticky{display:none}
       }
     }
     window.hiOpenConsult = openConsult;
+
+    // A direct-consult link opens once. Keep attribution when dismissing the form.
+    function openDirectConsult(){
+      if(!/^\/(index\.html)?$/.test(location.pathname) || !/^#consult(?:\?|$)/.test(location.hash)) return;
+      var params = new URLSearchParams(location.hash.slice("#consult?".length));
+      var vehicle = (params.get("vehicle") || "").slice(0,60);
+      try{ history.replaceState(history.state, "", location.pathname + location.search); }catch(err){}
+      if(!dialog.open) openConsult(vehicle, "direct_link", "", true);
+    }
+    window.addEventListener("hashchange", openDirectConsult);
 
     dialog.addEventListener("click", function(e){
       if(e.target === dialog){ dialog.close(); return; }
@@ -506,6 +516,7 @@ body:has(dialog[open]) #hi-sticky,html.hi-dialog-open #hi-sticky{display:none}
 
     /* PageView: 페이지당 1회 */
     if(!pageViewSent){ pageViewSent = true; sendEvent("PageView", {}); }
+    openDirectConsult();
 
     document.addEventListener("click", function(e){
       var t = e.target;
