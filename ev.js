@@ -10,7 +10,6 @@
  const fnum=x=>{const n=parseInt(x,10);return isNaN(n)?null:n};
  const stateLabel=s=>({'상품대기':'입고 대기'}[s]||s||'');
  const stateClass=s=>({'계약가능':'b-avail','상품대기':'b-wait','계약중':'b-contract'}[s]||'b-wait');
- const vatInc=p=>{const n=Math.round(Number(p)*1.1*10)/10;return Number.isInteger(n)?n.toLocaleString('ko-KR'):n.toFixed(1);};
  let all=[],page=1;
 
  function stripBrand(v,s){const t=space(s);if(!t)return '';const b=space(v.brand);return b&&t.toLowerCase().startsWith(b.toLowerCase())&&t.length>b.length?t.slice(b.length).trim():t;}
@@ -28,8 +27,7 @@
    monthNum:c.price!=null?Number(c.price):null,
    initNum:init,
    priceText:'리스 월 '+nf(c.price)+'만원 ('+(c.months||60)+'개월)',
-   small1:'VAT 별도 · 선수금 30%'+(init!=null?' 약 '+nf(init)+'만원':' 상담 시 확인'),
-   small2:'VAT 포함 약 '+vatInc(c.price)+'만원 (참고 금액)',
+   small1:'', small2:'',
    state:'', srcLabel:'현대캐피탈 전용', srcClass:'b-lease',
    image:/^https:\/\//.test(c.image||'')?c.image:'',
    hay:(short+' '+grade+' '+(c.fuel||'')+' '+c.id).toLowerCase().replace(/\s+/g,''),
@@ -120,7 +118,7 @@
   body.append(el('p','evc-meta',it.meta));
   const price=el('div','evc-price');
   price.append(el('strong',null,it.priceText));
-  price.append(el('small',null,it.small1));
+  if(it.small1)price.append(el('small',null,it.small1));
   if(it.small2)price.append(el('small',null,it.small2));
   price.append(el('span','evc-cta','이 차량 상담받기 →'));
   body.append(price);

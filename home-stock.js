@@ -64,7 +64,6 @@
   cost.append(el('strong', null, '리스 월 ' + nf(v.price) + '만원 (' + (v.months || 60) + '개월)'));
   if (v.old_price) cost.append(el('del', null, nf(v.old_price) + '만원'));
   body.append(cost);
-  body.append(el('p', 'hi-st-vat', 'VAT 별도 · 선수금 30%'));
   body.append(el('p', 'hi-st-cta', '이 차량 상담받기 →'));
   art.append(body);
   const link = el('a', 'hi-st-link');
@@ -121,7 +120,7 @@
    if (!res.ok) throw Error(String(res.status));
    const data = await res.json();
    const all = (Array.isArray(data.cars) ? data.cars : []).filter(c => c && c.id);
-   if (fine && data.notice) fine.textContent = String(data.notice).replace(/\s*\/\s*/g, ' · ') + ' 월 납입금은 VAT 별도 기준입니다.';
+   if (fine && data.notice) fine.textContent = String(data.notice).replace(/\s*\/\s*/g, ' · ');
    if (data.fetched_at) {
     const when = new Date(data.fetched_at);
     if (!isNaN(when.getTime()) && check) {

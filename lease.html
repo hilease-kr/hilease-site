@@ -15,13 +15,13 @@
 <select name="mileage_max" aria-label="주행거리"><option value="">주행거리 전체</option><option value="30000">3만km 이하</option><option value="60000">6만km 이하</option><option value="100000">10만km 이하</option></select>
 <div><input name="year_min" aria-label="최소 연식" placeholder="최소 연식" inputmode="numeric" maxlength="4" pattern="[0-9]{4}"> ~ <input name="year_max" aria-label="최대 연식" placeholder="최대 연식" inputmode="numeric" maxlength="4" pattern="[0-9]{4}"></div>
 <button type="submit">적용</button><button type="reset">초기화</button>
-<p class="hi-filter-note">월 리스료는 VAT 별도 기준 · 초기비용은 차량가의 선수금 30% 기준입니다. 초기비용 정보가 없는 매물은 0원으로 보지 않고 필터에서 제외합니다. VAT 포함 참고 금액은 상담 시 안내해 드립니다.</p>
+<p class="hi-filter-note">초기비용은 차량가의 선수금 30% 기준입니다. 초기비용 정보가 없는 매물은 0원으로 보지 않고 필터에서 제외합니다.</p>
 </form>
 <div class="row evbar"><b id="evcount" role="status">매물을 불러오는 중입니다.</b><select aria-label="정렬" id="evsort"><option value="latest">최근등록순</option><option value="price_asc">낮은가격순</option><option value="price_desc">높은가격순</option><option value="mileage">짧은주행순</option><option value="year">최근연식순</option></select></div>
 <div id="evcars"></div><div id="evpages"></div>
 <dialog aria-label="차량 상세 정보"><button type="button">← 매물 목록으로 돌아가기</button><div id="evdetail"></div></dialog>
 </div>
-<p class="wrap lease-note">이용 조건: 60개월 · 선택형 · 연 1.5만km · 선수율 30% · 보험 직접가입 · 월 납입금 VAT 별도. 월 납입금은 예시이며 신용정보가 반영되거나 조건이 변경되면 달라질 수 있습니다. 실제 계약 조건과 승인 여부는 심사 결과에 따라 달라집니다.</p>
+<p class="wrap lease-note">이용 조건: 60개월 · 선택형 · 연 1.5만km · 선수율 30% · 보험 직접가입. 월 납입금은 예시이며 신용정보가 반영되거나 조건이 변경되면 달라질 수 있습니다. 실제 계약 조건과 승인 여부는 심사 결과에 따라 달라집니다.</p>
 </main><footer><div class="wrap"><div class="row"><a class="logo" href="#top">Hi<span>-</span>Lease</a><a data-link="footer" class="apply small">내 조건으로 무료 상담받기</a></div><p><strong>내차고</strong><br>경기도 시흥시 산기대학로 163　 대표전화 1599-0258</p><a href="https://www.xn--299ap6eo06a.com/" target="_blank" rel="noopener">내차고 공식 홈페이지</a>　 <a href="https://www.instagram.com/hi_lease_/" target="_blank" rel="noopener">하이리스 인스타그램</a></div></footer>
 <script>
 const menu=document.querySelector('#menu'),nav=document.querySelector('nav');
@@ -29,6 +29,6 @@ function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-
 menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
 const q=new URLSearchParams(location.search);
 document.querySelectorAll('[data-link]').forEach(a=>{const u=new URL('https://hilease-consultation.blackpetal131072.chatgpt.site/mobile/consult');for(const [key,fallback] of Object.entries({utm_source:'hilease',utm_campaign:'hyundai_capital',utm_medium:'website',utm_content:a.dataset.link}))u.searchParams.set(key,q.get(key)||fallback);a.href=u.href})
-</script><script src="/lease.js?v=20"></script>
+</script><script src="/lease.js?v=21"></script>
 <script src="/consult-modal.js?v=8"></script>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a700a6efb89eff1a',t:'MTc5ODI5NDA0OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a700a6efb89eff1a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>

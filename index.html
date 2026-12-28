@@ -699,7 +699,7 @@ topics.forEach(button=>button.addEventListener('click',()=>{
 <details><summary>신용조회는 어떻게 되나요?</summary><p>상품과 금융사에 따라 신용조회 동의 절차가 있을 수 있으며, 조회 방식과 영향 여부는 상품마다 다릅니다. 상담 시 확인해 주세요.</p></details>
 <details><summary>소득 증빙이 어려우면 어떻게 하나요?</summary><p>일용직·프리랜서·주부 등 소득 증빙이 어려운 경우에는 무심사렌트 등 대안 상품을 함께 검토합니다. 필요한 서류와 가능 여부는 상담 시 확인해 주세요.</p></details>
 <details><summary>보증금·선납금은 얼마나 필요한가요?</summary><p>차량과 상품, 계약 기간에 따라 다릅니다. 보증금(무심사렌트 등)과 선납금(선수금, 리스)은 서로 다른 항목입니다. 초기비용 정보가 없는 매물을 0원으로 처리하지 않으며, 실제 금액은 상담 시 확인해 주세요.</p></details>
-<details><summary>월 납입금에 VAT가 포함되나요?</summary><p>현대캐피탈 전용(리스) 매물의 월 리스료는 VAT 별도 금액으로 표시하며, VAT 포함 참고 금액을 함께 안내합니다. 무심사렌트 매물의 VAT 포함 여부는 상품별로 달라 상담 시 확인해 주세요.</p></details>
+<details><summary>무심사렌트 월 납입금에 VAT가 포함되나요?</summary><p>무심사렌트 매물의 VAT 포함 여부는 상품별로 달라 상담 시 확인해 주세요.</p></details>
 <details><summary>계약 기간은 어떻게 되나요?</summary><p>리스는 주로 60개월, 무심사렌트는 12~60개월 등 상품과 매물별로 다릅니다. 매물 카드에 표시된 기간을 기준으로 상담 시 조정 가능 여부를 확인해 주세요.</p></details>
 <details><summary>보험과 정비는 포함되나요?</summary><p>현대캐피탈 전용 리스는 보험 직접가입 기준이며, 보험·정비 포함 범위는 상품마다 다릅니다. 무심사렌트의 포함 범위도 상담 시 확인해 주세요.</p></details>
 <details><summary>주행거리 조건은 어떻게 되나요?</summary><p>리스는 연 1.5만km 등 약정 주행거리 방식이며, 초과 시 추가 비용이 발생할 수 있습니다. 약정 주행거리와 초과 기준은 계약 시 선택하며 상담 시 확인해 주세요.</p></details>
@@ -715,7 +715,7 @@ menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(
 const q=new URLSearchParams(location.search);
 document.querySelectorAll('[data-link]').forEach(a=>{const u=new URL('https://hilease-consultation.blackpetal131072.chatgpt.site/mobile/consult');for(const [key,fallback] of Object.entries({utm_source:'hilease',utm_campaign:'brand_site',utm_medium:'website',utm_content:a.dataset.link}))u.searchParams.set(key,q.get(key)||fallback);a.href=u.href})
 document.querySelectorAll('#cases a').forEach(a=>{const u=new URL(a.href);q.forEach((v,k)=>{if(k.startsWith('utm_'))u.searchParams.set(k,v)});a.href=u.href});
-</script><script src="/home-stock.js?v=4"></script><script src="/lease.js?v=20"></script><script src="/cases.js?v=24"></script>
+</script><script src="/home-stock.js?v=5"></script><script src="/lease.js?v=21"></script><script src="/cases.js?v=24"></script>
 <dialog id="hi-privacy" class="hi-privacy" aria-labelledby="hi-privacy-title">
   <div class="hi-p-top">
     <h2 id="hi-privacy-title">개인정보처리방침</h2>

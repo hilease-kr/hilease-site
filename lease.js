@@ -67,18 +67,16 @@ function consultation(c){
  dialog.onclose=()=>{dialog.onkeydown=null;detail.replaceChildren()};
  const unit=(x,u)=>x==null||x===''?'':Number(x).toLocaleString('ko-KR')+u;
  const initOf=c=>c&&c.car_price?Math.round(c.car_price*0.3/10000):null;
- const vatInc=p=>{const n=Math.round(Number(p)*1.1*10)/10;return Number.isInteger(n)?n.toLocaleString('ko-KR'):n.toFixed(1);};
  function show(v){
   const name=v.maker+' '+v.model;
   const grid=el('div','','vehicle-grid'),side=el('div','','vehicle-side'),more=el('div','','vehicle-more'),bottom=el('div','','vehicle-bottom');
   grid.append(gallery([v.image],name),side);
   side.append(el('h2',name),el('p',v.grade||''),el('p',[v.year+'년 '+(v.month||1)+'월',unit(v.mileage,'km'),v.fuel,v.trans,v.car_no].filter(Boolean).join(' · ')));
-  const price=el('div','월 리스료 (VAT 별도)','vehicle-amount');
+  const price=el('div','월 리스료','vehicle-amount');
   if(v.old_price)add(price,'del',v.old_price+'만원');
   add(price,'strong',unit(v.price,'만원'));side.append(price);
-  add(side,'p','VAT 포함 약 '+vatInc(v.price)+'만원 (참고 금액)');
   for(const [label,value] of Object.entries({차량가격:unit(v.car_price,'원'),'초기비용(선수금 30%)':[unit(Math.round(v.car_price*0.3),'원'),'30%'].join(' · '),이용기간:unit(v.months,'개월'),약정주행거리:'15,000km',만기후처리:'매입 / 반납',보험가입:'직접 가입 (월 납입금 미포함)'}))if(value)add(side,'p',label+'　'+value);
-  const terms=add(side,'p','이용 조건: 60개월 · 선택형 · 연 1.5만km · 선수율 30% · 보험 직접가입 · VAT 별도\n월 납입금은 예시이며 신용정보가 반영되거나 조건이 변경되면 달라질 수 있습니다.');terms.className='vehicle-terms';
+  const terms=add(side,'p','이용 조건: 60개월 · 선택형 · 연 1.5만km · 선수율 30% · 보험 직접가입\n월 납입금은 예시이며 신용정보가 반영되거나 조건이 변경되면 달라질 수 있습니다.');terms.className='vehicle-terms';
   function specs(title,values){
    const pairs=Object.entries(values).filter(([,v])=>v!=null&&v!=='');
    if(!pairs.length)return;
@@ -86,7 +84,8 @@ function consultation(c){
    for(const [key,value] of pairs){const pair=add(dl,'div');add(pair,'dt',key);add(pair,'dd',value)}
   }
   specs('차량 정보',{'연식':v.year+'년 '+(v.month||1)+'월','주행거리':unit(v.mileage,'km'),'차량번호':v.car_no,'색상':v.color,'승차인원':v.seats?unit(v.seats,'인승'):'',연료:v.fuel,'배기량':v.displace?unit(v.displace,'cc'):'','신차출고가':unit(v.new_price,'원'),'차량가격':unit(v.car_price,'원'),'사고 여부':v.accident||'정보 없음','차종':v.body});
-  if(v.badges?.length){add(more,'h3','차량 특징');const ul=add(more,'ul');for(const b of v.badges)add(ul,'li',b);}
+  const features=(v.badges||[]).filter(b=>b && b.trim() && !/^new$/i.test(b.trim()));
+  if(features.length){add(more,'h3','차량 특징');const ul=add(more,'ul');for(const b of features)add(ul,'li',b);}
   const call=add(bottom,'a','상담 전화 1599-0258');call.href='tel:15990258';
   bottom.append(consultation({name,id:v.id}));
   detail.replaceChildren(grid,more,bottom);
@@ -106,8 +105,6 @@ function consultation(c){
   add(info,'small',[v.year+'년 '+(v.month||1)+'월',Number(v.mileage).toLocaleString('ko-KR')+'km',v.accident].filter(Boolean).join(' · '));
   if(v.old_price)add(info,'del',v.old_price+'만원');
   add(info,'strong','리스 월 '+v.price+'만원 ('+v.months+'개월)');
-  const init=initOf(v);
-  add(info,'small','VAT 별도 · 선수금 30%'+(init!=null?' 약 '+init.toLocaleString('ko-KR')+'만원':' 상담 시 확인'));
   btn.onclick=()=>show(v);
  }
  const PAGE=18;
