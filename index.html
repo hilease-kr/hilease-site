@@ -864,5 +864,20 @@ document.querySelectorAll('#cases a').forEach(a=>{const u=new URL(a.href);q.forE
  #advisor{padding-top:11px!important;padding-bottom:11px!important}
 }
 </style>
+<script>
+(function(){
+  // Open existing Meta landing links once per history entry, including legacy ads.
+  if(location.hash || (history.state && history.state.hiConsultOpened)) return;
+  var params = new URLSearchParams(location.search);
+  var source = (params.get("utm_source") || "").toLowerCase();
+  var campaign = (params.get("utm_campaign") || "").toLowerCase();
+  if(!["meta","instagram","facebook","ig","fb"].includes(source)) return;
+  if(!["housewife_01","office_01","nightshift_01"].includes(campaign)) return;
+  if(document.referrer){
+    try{ if(new URL(document.referrer).origin === location.origin) return; }catch(e){}
+  }
+  try{ history.replaceState(Object.assign({},history.state,{hiConsultOpened:true}),"",location.pathname+location.search+"#consult"); }catch(e){}
+})();
+</script>
 <script src="/consult-modal.js?v=9"></script>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a700a6eec87fc8da',t:'MTc5ODI5NDA0OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a700a6eec87fc8da',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
