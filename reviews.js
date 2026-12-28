@@ -1,5 +1,5 @@
 (()=>{
-const api='https://hilease-consultation.blackpetal131072.chatgpt.site/api/reviews?v=3';
+const api='https://hilease-consultation.hi-lease.chatgpt.site/api/reviews?v=3';
 const get=id=>document.getElementById(id),form=get('find'),box=get('stories'),info=get('result'),pager=get('paging'),dialog=get('reader'),body=get('articleBody'),input=form.querySelector('input');
 const el=(tag,txt='')=>{let e=document.createElement(tag);e.textContent=txt;return e};
 /* 실제 후기 본문에서 확인되는 상황 태그만 부여 (가짜 후기/추정 태그 없음) */
@@ -11,8 +11,8 @@ const REVIEW_TAGS={
 };
 const CAMPAIGN_TAG={nightshift_01:'저신용',office_01:'개인회생',housewife_01:'주부/EV'};
 const tagsOf=id=>REVIEW_TAGS[String(id)]||[];
-const chips=el('div','tagchips');chips.id='tagchips';chips.setAttribute('role','group');chips.setAttribute('aria-label','고객 상황별 후기 분류');
-const note=el('p','review-note');note.id='tagnote';
+const chips=el('div');chips.className='tagchips';chips.id='tagchips';chips.style.display='none';chips.setAttribute('role','group');chips.setAttribute('aria-label','고객 상황별 후기 분류');
+const note=el('p');note.className='review-note';note.id='tagnote';note.hidden=true;
 form.after(chips,note);
 let items=[],loaded=false,selected='',version=0;
 function state(){return new URLSearchParams(location.search)}

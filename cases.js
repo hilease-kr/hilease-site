@@ -40,7 +40,7 @@
  }
  async function load(){
   try{
-   const r=await fetch('https://hilease-consultation.blackpetal131072.chatgpt.site/api/reviews?v=3',{signal:AbortSignal.timeout(18000)});
+   const r=await fetch('https://hilease-consultation.hi-lease.chatgpt.site/api/reviews?v=3',{signal:AbortSignal.timeout(18000)});
    if(!r.ok)throw Error();
    items=(await r.json()).items.filter(item=>item.photo);
    if(!items.length)throw Error();
