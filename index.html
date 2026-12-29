@@ -586,11 +586,82 @@ footer .biz-links .privacy-open:hover{color:#85c3ff}
 </div>
 <p class="hi-sol-note">상품별 승인 여부와 조건은 금융사 심사 및 고객 상황에 따라 달라집니다.</p>
 </section>
-<section class="soft" id="about" aria-labelledby="about-title">
+<section class="soft" id="about" aria-labelledby="about-label">
   <div class="wrap block">
+    <div class="label" id="about-label">ABOUT HI-LEASE</div>
+<section id="advisor" aria-labelledby="advisor-title">
+<style id="hi-advisor-style">
+#advisor{padding:18px 0 32px}
+#about #advisor .apply{margin-top:0;width:auto}
+#advisor .hi-advisor-card{display:block;width:100%;max-width:520px;height:auto;justify-self:center;border-radius:12px;box-shadow:0 4px 18px rgba(12,44,96,.1)}
+@media(min-width:801px){
+ #advisor .hi-advisor-card{grid-row:1 / 3}
+ #advisor .hi-advisor-main{align-self:end}
+ #advisor .hi-advisor .hi-advisor-side{align-self:start;flex-direction:row;flex-wrap:wrap}
+}
+#advisor .hi-advisor{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center;gap:16px 28px;padding:26px 28px;border:1.5px solid #d6e2f1;border-radius:18px;background:linear-gradient(135deg,#f4f8ff,#fff);box-shadow:0 8px 22px rgba(12,44,96,.05)}
+#advisor .hi-advisor-kicker{display:inline-block;padding:5px 10px;border-radius:999px;background:#e3eeff;color:#1253c5;font-size:.78rem;font-weight:750;letter-spacing:.04em}
+#advisor h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:clamp(1.5rem,2.2vw,1.9rem);letter-spacing:-.05em;color:#111f34}
+#advisor h2 small{font-size:.5em;font-weight:650;color:#526176;letter-spacing:-.02em}
+#advisor .hi-advisor-experience{display:block;margin-top:4px;color:#1253c5;font-size:1rem;font-weight:750}
+#advisor .hi-advisor-main p{max-width:720px;margin-top:8px;font-size:.98rem;line-height:1.65;color:#34455e}
+#advisor .hi-advisor-side{display:flex;flex-direction:column;gap:8px;flex:none}
+#advisor .hi-advisor-tel{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border:1.5px solid #cdd9e7;border-radius:10px;background:#fff;color:#0d3b8f;font-size:.92rem;font-weight:650}
+#advisor .hi-advisor-tel b{font-weight:800;letter-spacing:-.02em}
+#advisor .apply{padding:13px 18px;font-size:.98rem}
+#advisor .hi-license{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:12px;padding:16px 22px;border:1.5px solid #d6e2f1;border-radius:14px;background:linear-gradient(135deg,#f4f8ff,#fff);box-shadow:0 4px 14px rgba(12,44,96,.04)}
+#advisor .hi-license-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+#advisor .hi-license p{margin:0;max-width:none}
+#advisor .hi-license-title{color:#1253c5;font-size:.95rem;font-weight:750;line-height:1.45;letter-spacing:-.02em}
+#advisor .hi-license-no{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:#111f34;font-size:1rem;font-weight:650;line-height:1.45}
+#advisor .hi-license-no b{font-weight:800;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+#advisor .hi-license-copy{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:56px;padding:4px 10px;white-space:nowrap;border:1px solid #cdd9e7;border-radius:7px;background:#fff;color:#0d3b8f;font:650 .78rem/1.35 P,sans-serif;letter-spacing:-.01em;transition:background .15s,border-color .15s,color .15s}
+#advisor .hi-license-copy:hover{border-color:#1766ed;background:#eef5ff}
+#advisor .hi-license-copy:focus-visible{outline:2px solid #1766ed;outline-offset:2px}
+#advisor .hi-license-copy.is-copied{border-color:#1766ed;background:#1766ed;color:#fff}
+#advisor .hi-license-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;padding:10px 16px;border:1.5px solid #1766ed;border-radius:10px;background:#fff;color:#1253c5;font-size:.88rem;font-weight:700;white-space:nowrap;transition:background .15s,color .15s}
+#advisor .hi-license-link:after{content:'↗';font-weight:700}
+#advisor .hi-license-link:hover{background:#1766ed;color:#fff}
+@media(max-width:800px){
+ #advisor{padding:14px 0 24px}
+ #advisor .hi-advisor{grid-template-columns:minmax(0,1fr);align-items:stretch;gap:14px;padding:18px 16px;border-radius:14px}
+ #advisor h2{font-size:1.4rem;margin-top:8px}
+ #advisor .hi-advisor-main p{font-size:.9rem}
+ #advisor .hi-advisor-side{flex-direction:row;gap:8px}
+ #advisor .hi-advisor-tel{flex:0 0 42%;padding:11px 8px;font-size:.82rem}
+ #advisor .apply{flex:1;padding:12px 8px;font-size:.9rem}
+ #advisor .hi-license{flex-direction:column;align-items:stretch;gap:10px;margin-top:10px;padding:14px 14px 14px 16px;border-radius:12px}
+ #advisor .hi-license-title{font-size:.86rem}
+ #advisor .hi-license-no{font-size:.92rem;gap:5px}
+ #advisor .hi-license-link{width:100%;padding:11px 12px;font-size:.86rem;border-radius:9px}
+}
+</style>
+<div>
+  <div class="hi-advisor">
+    <img class="hi-advisor-card" src="/images/hilease-advisor-card.webp" width="1681" height="936" loading="lazy" decoding="async" alt="하이리스 이성근 명함 · 신차, 중고차, 리스, 장기렌트 · 하이리스.com · 인스타그램 @hi_lease_">
+    <div class="hi-advisor-main">
+      <span class="hi-advisor-kicker">매니저</span>
+      <h2 id="advisor-title">이성근 <small>하이리스 매니저</small></h2>
+      <strong class="hi-advisor-experience">금융 상담 10년 차</strong>
+      <p>차보다 사람을 먼저 봅니다.<br>금융 상담과 자동차 현장에서 쌓아온 경험을 바탕으로 고객님의 상황과 예산에 맞는 차량과 이용 조건을 함께 찾아드립니다.</p>
+      <p>상담 신청만으로 계약이 진행되지 않습니다.</p>
+    </div>
+    <div class="hi-advisor-side">
+      <a class="hi-advisor-tel" href="tel:15990258">대표전화 <b>1599-0258</b></a>
+      <a class="apply" data-link="advisor">내 조건으로 무료 상담받기</a>
+    </div>
+  </div>
+  <div class="hi-license" role="note" aria-label="여신금융협회 등록 정보">
+    <div class="hi-license-info">
+      <p class="hi-license-title">여신금융협회 등록 리스·할부 모집인 · 리스·할부사 10곳 이상 등록</p>
+      <p class="hi-license-no">이성근 · 등록번호 <b>10-00013479</b><button type="button" class="hi-license-copy" data-copy="00013479" title="조회용 등록번호 뒷자리 8자리 복사" aria-live="polite">복사</button></p>
+    </div>
+    <a class="hi-license-link" href="https://loanconsultant.or.kr/loan_main.do" target="_blank" rel="noopener noreferrer">협회에서 직접 조회하기</a>
+  </div>
+</div>
+</section>
     <div class="split story">
       <div>
-        <div class="label">ABOUT HI-LEASE</div>
         <h2 id="about-title">하이리스는 먼저 묻습니다.<br><em>“언제 차가 가장 필요하세요?”</em></h2>
       </div>
       <div class="story-copy">
@@ -645,76 +716,6 @@ topics.forEach(button=>button.addEventListener('click',()=>{
   });
 }));
 </script>
-<section id="advisor" aria-labelledby="advisor-title">
-<style id="hi-advisor-style">
-#advisor{padding:0 0 78px}
-#advisor .hi-advisor-card{display:block;width:100%;max-width:520px;height:auto;justify-self:center;border-radius:12px;box-shadow:0 4px 18px rgba(12,44,96,.1)}
-@media(min-width:801px){
- #advisor .hi-advisor-card{grid-row:1 / 3}
- #advisor .hi-advisor-main{align-self:end}
- #advisor .hi-advisor .hi-advisor-side{align-self:start;flex-direction:row;flex-wrap:wrap}
-}
-#advisor .hi-advisor{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center;gap:16px 28px;padding:26px 28px;border:1.5px solid #d6e2f1;border-radius:18px;background:linear-gradient(135deg,#f4f8ff,#fff);box-shadow:0 8px 22px rgba(12,44,96,.05)}
-#advisor .hi-advisor-kicker{display:inline-block;padding:5px 10px;border-radius:999px;background:#e3eeff;color:#1253c5;font-size:.78rem;font-weight:750;letter-spacing:.04em}
-#advisor h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:clamp(1.5rem,2.2vw,1.9rem);letter-spacing:-.05em;color:#111f34}
-#advisor h2 small{font-size:.5em;font-weight:650;color:#526176;letter-spacing:-.02em}
-#advisor .hi-advisor-experience{display:block;margin-top:4px;color:#1253c5;font-size:1rem;font-weight:750}
-#advisor .hi-advisor-main p{max-width:720px;margin-top:8px;font-size:.98rem;line-height:1.65;color:#34455e}
-#advisor .hi-advisor-side{display:flex;flex-direction:column;gap:8px;flex:none}
-#advisor .hi-advisor-tel{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border:1.5px solid #cdd9e7;border-radius:10px;background:#fff;color:#0d3b8f;font-size:.92rem;font-weight:650}
-#advisor .hi-advisor-tel b{font-weight:800;letter-spacing:-.02em}
-#advisor .apply{padding:13px 18px;font-size:.98rem}
-#advisor .hi-license{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:12px;padding:16px 22px;border:1.5px solid #d6e2f1;border-radius:14px;background:linear-gradient(135deg,#f4f8ff,#fff);box-shadow:0 4px 14px rgba(12,44,96,.04)}
-#advisor .hi-license-info{display:flex;flex-direction:column;gap:3px;min-width:0}
-#advisor .hi-license p{margin:0;max-width:none}
-#advisor .hi-license-title{color:#1253c5;font-size:.95rem;font-weight:750;line-height:1.45;letter-spacing:-.02em}
-#advisor .hi-license-no{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:#111f34;font-size:1rem;font-weight:650;line-height:1.45}
-#advisor .hi-license-no b{font-weight:800;letter-spacing:.01em;font-variant-numeric:tabular-nums}
-#advisor .hi-license-copy{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:56px;padding:4px 10px;white-space:nowrap;border:1px solid #cdd9e7;border-radius:7px;background:#fff;color:#0d3b8f;font:650 .78rem/1.35 P,sans-serif;letter-spacing:-.01em;transition:background .15s,border-color .15s,color .15s}
-#advisor .hi-license-copy:hover{border-color:#1766ed;background:#eef5ff}
-#advisor .hi-license-copy:focus-visible{outline:2px solid #1766ed;outline-offset:2px}
-#advisor .hi-license-copy.is-copied{border-color:#1766ed;background:#1766ed;color:#fff}
-#advisor .hi-license-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;padding:10px 16px;border:1.5px solid #1766ed;border-radius:10px;background:#fff;color:#1253c5;font-size:.88rem;font-weight:700;white-space:nowrap;transition:background .15s,color .15s}
-#advisor .hi-license-link:after{content:'↗';font-weight:700}
-#advisor .hi-license-link:hover{background:#1766ed;color:#fff}
-@media(max-width:800px){
- #advisor{padding:0 0 50px}
- #advisor .hi-advisor{grid-template-columns:minmax(0,1fr);align-items:stretch;gap:14px;padding:18px 16px;border-radius:14px}
- #advisor h2{font-size:1.4rem;margin-top:8px}
- #advisor .hi-advisor-main p{font-size:.9rem}
- #advisor .hi-advisor-side{flex-direction:row;gap:8px}
- #advisor .hi-advisor-tel{flex:0 0 42%;padding:11px 8px;font-size:.82rem}
- #advisor .apply{flex:1;padding:12px 8px;font-size:.9rem}
- #advisor .hi-license{flex-direction:column;align-items:stretch;gap:10px;margin-top:10px;padding:14px 14px 14px 16px;border-radius:12px}
- #advisor .hi-license-title{font-size:.86rem}
- #advisor .hi-license-no{font-size:.92rem;gap:5px}
- #advisor .hi-license-link{width:100%;padding:11px 12px;font-size:.86rem;border-radius:9px}
-}
-</style>
-<div class="wrap">
-  <div class="hi-advisor">
-    <img class="hi-advisor-card" src="/images/hilease-advisor-card.webp" width="1681" height="936" loading="lazy" decoding="async" alt="하이리스 이성근 명함 · 신차, 중고차, 리스, 장기렌트 · 하이리스.com · 인스타그램 @hi_lease_">
-    <div class="hi-advisor-main">
-      <span class="hi-advisor-kicker">매니저</span>
-      <h2 id="advisor-title">이성근 <small>하이리스 매니저</small></h2>
-      <strong class="hi-advisor-experience">금융 상담 10년 차</strong>
-      <p>차보다 사람을 먼저 봅니다.<br>금융 상담과 자동차 현장에서 쌓아온 경험을 바탕으로 고객님의 상황과 예산에 맞는 차량과 이용 조건을 함께 찾아드립니다.</p>
-      <p>상담 신청만으로 계약이 진행되지 않습니다.</p>
-    </div>
-    <div class="hi-advisor-side">
-      <a class="hi-advisor-tel" href="tel:15990258">대표전화 <b>1599-0258</b></a>
-      <a class="apply" data-link="advisor">내 조건으로 무료 상담받기</a>
-    </div>
-  </div>
-  <div class="hi-license" role="note" aria-label="여신금융협회 등록 정보">
-    <div class="hi-license-info">
-      <p class="hi-license-title">여신금융협회 등록 리스·할부 모집인 · 리스·할부사 10곳 이상 등록</p>
-      <p class="hi-license-no">이성근 · 등록번호 <b>10-00013479</b><button type="button" class="hi-license-copy" data-copy="00013479" title="조회용 등록번호 뒷자리 8자리 복사" aria-live="polite">복사</button></p>
-    </div>
-    <a class="hi-license-link" href="https://loanconsultant.or.kr/loan_main.do" target="_blank" rel="noopener noreferrer">협회에서 직접 조회하기</a>
-  </div>
-</div>
-</section>
 <script>
 (()=>{
   const btn=document.querySelector('.hi-license-copy');if(!btn)return;
