@@ -87,7 +87,11 @@ function consultation(c){
   const features=(v.badges||[]).filter(b=>b && b.trim() && !/^new$/i.test(b.trim()));
   if(features.length){add(more,'h3','차량 특징');const ul=add(more,'ul');for(const b of features)add(ul,'li',b);}
   const call=add(bottom,'a','상담 전화 1599-0258');call.href='tel:15990258';
-  bottom.append(consultation({name,id:v.id}));
+  const actions=el('div','','vehicle-actions');
+  const kakao=window.hiKakaoButton?window.hiKakaoButton('vehicle_detail','카카오톡 상담하기','vehicle-kakao'):null;
+  if(kakao)actions.append(kakao);
+  actions.append(consultation({name,id:v.id}));
+  bottom.append(actions);
   detail.replaceChildren(grid,more,bottom);
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;

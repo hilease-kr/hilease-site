@@ -117,7 +117,7 @@ async function show(c){
  const amount=el('div','월 예상 리스료','vehicle-amount');amount.append(el('strong',c.amount?c.amount.toLocaleString('ko-KR')+'원':'별도 문의'));
  side.append(title,el('p',c.year+' · '+c.km),amount,el('p',[c.advance?'선납금 '+c.advance:'',c.months].filter(Boolean).join(' · ')));
  grid.append(c.image?gallery([c.image],c.name):el('div','사진 준비 중'),side);
- bottom.append(el('small','매물번호 '+c.id),consultation(c));box.append(top,grid,more,bottom);modal.replaceChildren(box);
+ bottom.append(el('small','매물번호 '+c.id),(()=>{const actions=el('div',null,'vehicle-actions');const kakao=window.hiKakaoButton?window.hiKakaoButton('vehicle_detail','카카오톡 상담하기','vehicle-kakao'):null;if(kakao)actions.append(kakao);actions.append(consultation(c));return actions})());box.append(top,grid,more,bottom);modal.replaceChildren(box);
  if(!modal.open){document.documentElement.classList.add('viewing-car');modal.showModal()}modal.scrollTop=0;close.focus({preventScroll:true});
  if(window.hiTrackVehicleView)window.hiTrackVehicleView(c.name,'car_detail');
  const timeout=setTimeout(()=>controller.abort(),15000);

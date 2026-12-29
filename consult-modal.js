@@ -8,6 +8,29 @@
   var EVENT_API = "https://hilease-consultation.blackpetal131072.chatgpt.site/api/events";
   var CONSULT_BASE = "https://hilease-consultation.blackpetal131072.chatgpt.site/mobile/consult";
 
+  /* ===== 카카오톡 채널 상담 (1:1 채팅 직행) — 빈 문자열이면 버튼을 표시하지 않음 ===== */
+  var KAKAO_CHANNEL_URL = "https://pf.kakao.com/_xdxbikX/chat";
+  window.HI_KAKAO_CHANNEL_URL = KAKAO_CHANNEL_URL;
+  var KAKAO_ICON_SVG = '<svg class="hi-kakao-icon" viewBox="0 0 30 20" width="24" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15 1C7.6 1 1.5 4.5 1.5 8.9c0 2.5 1.6 4.7 4.1 6.1L4.3 18.6c-.2.6.4 1.1 1 0.8 2.4-1.1 4.3-2.4 5.6-3.8 1.3.2 2.7.3 4.1.3 7.4 0 13.5-3.1 13.5-7 0-4.4-6.1-7.9-13.5-7.9z"/></svg>';
+  window.hiTrackKakaoClick = function(location){
+    try{
+      if(typeof window.fbq === "function") window.fbq("trackCustom", "KakaoChatClick", { location: location });
+    }catch(e){}
+  };
+  window.hiKakaoButton = function(location, label, className){
+    if(!KAKAO_CHANNEL_URL) return null;
+    var a = document.createElement("a");
+    a.className = className || "hi-kakao";
+    a.href = KAKAO_CHANNEL_URL;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.setAttribute("data-hi-kakao", location);
+    a.innerHTML = KAKAO_ICON_SVG;
+    a.appendChild(document.createTextNode(label || "카카오톡 상담하기"));
+    a.addEventListener("click", function(){ window.hiTrackKakaoClick(location); });
+    return a;
+  };
+
   /* ===== 행동 추적 (05-FE) — 세션/랜딩/캠페인 연결, 개인정보(name/phone/email)는 절대 보내지 않음 ===== */
   function makeId(){
     try{ if(window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID(); }catch(err){}
@@ -117,6 +140,9 @@ body:has(#hi-consult[open]){overflow:hidden}
 #hi-consult .hic-body{padding:22px 22px 20px;overflow:auto}
 #hi-consult .hic-title{margin:0;font-size:1.35rem;font-weight:800;letter-spacing:-.045em;line-height:1.3;color:#111f34}
 #hi-consult .hic-reassure{margin:9px 0 0;padding:9px 11px;border-radius:9px;background:#f0f6ff;color:#1c4f9e;font-size:.85rem;font-weight:700;line-height:1.45;letter-spacing:-.02em}
+#hi-consult .hic-kakao{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:12px;box-sizing:border-box;border-radius:10px;padding:0 12px;background:#fee500;color:#191600;font:800 1.02rem P,sans-serif;letter-spacing:-.03em;line-height:1.2;text-decoration:none;white-space:nowrap}
+#hi-consult .hic-kakao:hover{background:#f5dc00}
+#hi-consult .hic-kakao svg{flex:none;width:24px;height:16px}
 #hi-consult .hic-field{display:block;margin-top:13px}
 #hi-consult .hic-field span{display:block;margin-bottom:6px;font-size:.86rem;font-weight:700;color:#34455e}
 #hi-consult .hic-field input{width:100%;padding:13px 14px;border:1.5px solid #cfdcec;border-radius:11px;background:#fff;color:#111f34;font:inherit;font-size:1rem;letter-spacing:-.02em}
@@ -153,10 +179,13 @@ body:has(#hi-consult[open]){overflow:hidden}
 body:has(dialog[open]) #hi-sticky,html.hi-dialog-open #hi-sticky{display:none}
 @media(max-width:800px){
  body{padding-bottom:84px}
- #hi-sticky{display:flex;align-items:center;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;box-sizing:border-box;padding:10px 12px max(10px,env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #dbe5f1;box-shadow:0 -6px 20px rgba(2,15,34,.12)}
- #hi-sticky .hi-sticky-consult{flex:1 1 74%;min-width:0;height:48px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:0 10px;background:#1766ed;color:#fff;font:800 1rem P,sans-serif;letter-spacing:-.03em;cursor:pointer;white-space:nowrap}
+ #hi-sticky{display:flex;align-items:center;gap:7px;position:fixed;left:0;right:0;bottom:0;z-index:50;box-sizing:border-box;padding:10px 10px max(10px,env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #dbe5f1;box-shadow:0 -6px 20px rgba(2,15,34,.12)}
+ #hi-sticky .hi-sticky-consult{flex:1.28 1 0;min-width:0;height:48px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:0 4px;background:#1766ed;color:#fff;font:800 .95rem P,sans-serif;letter-spacing:-.03em;cursor:pointer;white-space:nowrap}
  #hi-sticky .hi-sticky-consult:active{background:#1253c5}
- #hi-sticky .hi-sticky-tel{flex:0 0 24%;min-width:88px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-sizing:border-box;border:1.5px solid #c5d6ee;border-radius:10px;background:#eef4ff;color:#0d3b8f;text-decoration:none;line-height:1.1}
+ #hi-sticky .hi-sticky-kakao{flex:1.28 1 0;min-width:0;height:48px;display:flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;border-radius:10px;padding:0 4px;background:#fee500;color:#191600;font:800 .95rem P,sans-serif;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+ #hi-sticky .hi-sticky-kakao:active{background:#f0d800}
+ #hi-sticky .hi-sticky-kakao svg{flex:none;width:21px;height:14px}
+ #hi-sticky .hi-sticky-tel{flex:1 1 0;min-width:86px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-sizing:border-box;border:1.5px solid #c5d6ee;border-radius:10px;background:#eef4ff;color:#0d3b8f;text-decoration:none;line-height:1.1}
  #hi-sticky .hi-sticky-tel b{font:800 .9rem P,sans-serif;letter-spacing:-.02em}
  #hi-sticky .hi-sticky-tel small{font:650 .72rem P,sans-serif;color:#345a9a;white-space:nowrap}
 }
@@ -167,6 +196,9 @@ body:has(dialog[open]) #hi-sticky,html.hi-dialog-open #hi-sticky{display:none}
  #hi-sticky .hi-sticky-note:before{content:"";flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:#3b82f6;box-shadow:0 0 0 5px rgba(59,130,246,.22)}
  #hi-sticky .hi-sticky-consult{flex:0 0 auto;margin-left:auto;height:54px;display:flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:0 30px;background:#1766ed;color:#fff;font:800 1.1rem P,sans-serif;letter-spacing:-.03em;cursor:pointer;white-space:nowrap;transition:background .15s}
  #hi-sticky .hi-sticky-consult:hover{background:#2573f5}
+ #hi-sticky .hi-sticky-kakao{flex:0 0 auto;height:54px;display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;border-radius:999px;padding:0 18px;background:#fee500;color:#191600;font:800 1.05rem P,sans-serif;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;transition:background .15s}
+ #hi-sticky .hi-sticky-kakao:hover{background:#f5dc00}
+ #hi-sticky .hi-sticky-kakao svg{flex:none;width:24px;height:16px}
  #hi-sticky .hi-sticky-tel{flex:0 0 auto;height:54px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:0 22px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;white-space:nowrap;transition:background .15s}
  #hi-sticky .hi-sticky-tel:hover{background:rgba(255,255,255,.16)}
  #hi-sticky .hi-sticky-tel b{font:700 1.05rem P,sans-serif;letter-spacing:-.02em}
@@ -218,7 +250,7 @@ body:has(dialog[open]) #hi-sticky,html.hi-dialog-open #hi-sticky{display:none}
     + '</dialog>'
     + '<div id="hi-sticky" class="hi-sticky" role="region" aria-label="빠른 상담">'
     + '  <span class="hi-sticky-note">상담 신청만으로 계약이 진행되지 않습니다.</span>'
-    + '  <button type="button" class="hi-sticky-consult" id="hi-sticky-consult">내 조건으로 무료 상담받기</button>'
+    + '  <button type="button" class="hi-sticky-consult" id="hi-sticky-consult">무료 상담 신청</button>'
     + '  <a href="tel:1599-0258" class="hi-sticky-tel" id="hi-sticky-tel" aria-label="전화 상담 1599-0258"><b>전화</b><small>1599-0258</small></a>'
     + '</div>';
 
@@ -234,6 +266,18 @@ body:has(dialog[open]) #hi-sticky,html.hi-dialog-open #hi-sticky{display:none}
     var stickyBar = holder.querySelector("#hi-sticky");
     document.body.appendChild(dialog);
     if(stickyBar) document.body.appendChild(stickyBar);
+
+    /* 카카오톡 상담 버튼 — 하단 상담바(무료 상담 신청 ↔ 전화 사이), 상담 팝업(안내 문구 ↔ 고객명 입력란 사이) */
+    if(stickyBar){
+      var stickyKakao = window.hiKakaoButton("sticky_bar", "카톡 상담", "hi-sticky-kakao");
+      var stickyTelRef = stickyBar.querySelector("#hi-sticky-tel");
+      if(stickyKakao && stickyTelRef) stickyBar.insertBefore(stickyKakao, stickyTelRef);
+    }
+    var modalKakao = window.hiKakaoButton("consult_modal", "카카오톡 상담하기", "hic-kakao");
+    if(modalKakao){
+      var reassureEl = dialog.querySelector(".hic-reassure");
+      if(reassureEl) reassureEl.insertAdjacentElement("afterend", modalKakao);
+    }
 
     var form = document.getElementById("hic-form");
     var nameInput = document.getElementById("hic-name");
