@@ -122,7 +122,7 @@ async function show(c){
  if(window.hiTrackVehicleView)window.hiTrackVehicleView(c.name,'car_detail');
  const timeout=setTimeout(()=>controller.abort(),15000);
  try{
-  const res=await fetch('https://hilease-consultation.blackpetal131072.chatgpt.site/api/vehicle?id='+encodeURIComponent(c.id),{signal:controller.signal});
+  const res=await fetch('https://hilease-consultation.hi-lease.chatgpt.site/api/vehicle?id='+encodeURIComponent(c.id),{signal:controller.signal});
   if(!res.ok)throw Error();
   const d=await res.json();if(request!==controller||!modal.open)return;
   if(d.id!==c.id||!d.photos?.length)throw Error();
@@ -159,7 +159,7 @@ function askWish(summary){
 }
 const PAGE_SIZE=20;
 const FILTERED=!!(amin||amax||init);
-const API='https://hilease-consultation.blackpetal131072.chatgpt.site/api/inventory';
+const API='https://hilease-consultation.hi-lease.chatgpt.site/api/inventory';
 async function fetchPage(p){
  const u=new URL(API);
  if(form)u.searchParams.set('category','go-lease');

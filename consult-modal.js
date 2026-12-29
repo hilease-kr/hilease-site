@@ -4,14 +4,14 @@
   window.__hiConsultLoaded = true;
 
   var PIXEL_ID = "1494352202083148";
-  var LEAD_API = "https://hilease-consultation.blackpetal131072.chatgpt.site/api/leads";
-  var EVENT_API = "https://hilease-consultation.blackpetal131072.chatgpt.site/api/events";
-  var CONSULT_BASE = "https://hilease-consultation.blackpetal131072.chatgpt.site/mobile/consult";
+  var LEAD_API = "https://hilease-consultation.hi-lease.chatgpt.site/api/leads";
+  var EVENT_API = "https://hilease-consultation.hi-lease.chatgpt.site/api/events";
+  var CONSULT_BASE = "https://hilease-consultation.hi-lease.chatgpt.site/mobile/consult";
 
   /* ===== 카카오톡 채널 상담 (1:1 채팅 직행) — 빈 문자열이면 버튼을 표시하지 않음 ===== */
   var KAKAO_CHANNEL_URL = "https://pf.kakao.com/_xdxbikX/chat";
   window.HI_KAKAO_CHANNEL_URL = KAKAO_CHANNEL_URL;
-  var KAKAO_ICON_SVG = '<svg class="hi-kakao-icon" viewBox="0 0 30 20" width="24" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15 1C7.6 1 1.5 4.5 1.5 8.9c0 2.5 1.6 4.7 4.1 6.1L4.3 18.6c-.2.6.4 1.1 1 0.8 2.4-1.1 4.3-2.4 5.6-3.8 1.3.2 2.7.3 4.1.3 7.4 0 13.5-3.1 13.5-7 0-4.4-6.1-7.9-13.5-7.9z"/></svg>';
+  var KAKAO_ICON_SVG = '<svg class="hi-kakao-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3.2C6.6 3.2 2.2 6.7 2.2 11c0 2.5 1.5 4.7 3.9 6.2-.2 1.2-.7 2.3-1.5 3.2-.2.3 0 .7.4.7 1.6-.1 3.1-.6 4.4-1.4.8.2 1.7.3 2.6.3 5.4 0 9.8-3.5 9.8-7.9S17.4 3.2 12 3.2z"/></svg>';
   window.hiTrackKakaoClick = function(location){
     try{
       if(typeof window.fbq === "function") window.fbq("trackCustom", "KakaoChatClick", { location: location });
@@ -142,7 +142,7 @@ body:has(#hi-consult[open]){overflow:hidden}
 #hi-consult .hic-reassure{margin:9px 0 0;padding:9px 11px;border-radius:9px;background:#f0f6ff;color:#1c4f9e;font-size:.85rem;font-weight:700;line-height:1.45;letter-spacing:-.02em}
 #hi-consult .hic-kakao{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:12px;box-sizing:border-box;border-radius:10px;padding:0 12px;background:#fee500;color:#191600;font:800 1.02rem P,sans-serif;letter-spacing:-.03em;line-height:1.2;text-decoration:none;white-space:nowrap}
 #hi-consult .hic-kakao:hover{background:#f5dc00}
-#hi-consult .hic-kakao svg{flex:none;width:24px;height:16px}
+#hi-consult .hic-kakao svg{flex:none;width:20px;height:20px}
 #hi-consult .hic-field{display:block;margin-top:13px}
 #hi-consult .hic-field span{display:block;margin-bottom:6px;font-size:.86rem;font-weight:700;color:#34455e}
 #hi-consult .hic-field input{width:100%;padding:13px 14px;border:1.5px solid #cfdcec;border-radius:11px;background:#fff;color:#111f34;font:inherit;font-size:1rem;letter-spacing:-.02em}
@@ -184,7 +184,7 @@ body:has(dialog[open]) #hi-sticky,html.hi-dialog-open #hi-sticky{display:none}
  #hi-sticky .hi-sticky-consult:active{background:#1253c5}
  #hi-sticky .hi-sticky-kakao{flex:1.28 1 0;min-width:0;height:48px;display:flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;border-radius:10px;padding:0 4px;background:#fee500;color:#191600;font:800 .95rem P,sans-serif;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
  #hi-sticky .hi-sticky-kakao:active{background:#f0d800}
- #hi-sticky .hi-sticky-kakao svg{flex:none;width:21px;height:14px}
+ #hi-sticky .hi-sticky-kakao svg{flex:none;width:18px;height:18px}
  #hi-sticky .hi-sticky-tel{flex:1 1 0;min-width:86px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-sizing:border-box;border:1.5px solid #c5d6ee;border-radius:10px;background:#eef4ff;color:#0d3b8f;text-decoration:none;line-height:1.1}
  #hi-sticky .hi-sticky-tel b{font:800 .9rem P,sans-serif;letter-spacing:-.02em}
  #hi-sticky .hi-sticky-tel small{font:650 .72rem P,sans-serif;color:#345a9a;white-space:nowrap}
@@ -198,7 +198,7 @@ body:has(dialog[open]) #hi-sticky,html.hi-dialog-open #hi-sticky{display:none}
  #hi-sticky .hi-sticky-consult:hover{background:#2573f5}
  #hi-sticky .hi-sticky-kakao{flex:0 0 auto;height:54px;display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;border-radius:999px;padding:0 18px;background:#fee500;color:#191600;font:800 1.05rem P,sans-serif;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;transition:background .15s}
  #hi-sticky .hi-sticky-kakao:hover{background:#f5dc00}
- #hi-sticky .hi-sticky-kakao svg{flex:none;width:24px;height:16px}
+ #hi-sticky .hi-sticky-kakao svg{flex:none;width:20px;height:20px}
  #hi-sticky .hi-sticky-tel{flex:0 0 auto;height:54px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:0 22px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;white-space:nowrap;transition:background .15s}
  #hi-sticky .hi-sticky-tel:hover{background:rgba(255,255,255,.16)}
  #hi-sticky .hi-sticky-tel b{font:700 1.05rem P,sans-serif;letter-spacing:-.02em}
@@ -581,7 +581,7 @@ body:has(dialog[open]) #hi-sticky,html.hi-dialog-open #hi-sticky{display:none}
         openConsult("", dataLink.getAttribute("data-link") || "header", dataLink.getAttribute("href") || "");
         return;
       }
-      var anchor = t.closest('a[href*="hilease-consultation.blackpetal131072.chatgpt.site/mobile/consult"]');
+      var anchor = t.closest('a[href*="hilease-consultation.hi-lease.chatgpt.site/mobile/consult"]');
       if(anchor){
         e.preventDefault();
         var vehicle = "", trigger = "", href = anchor.href || "";

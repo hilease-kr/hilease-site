@@ -88,7 +88,7 @@ body:has(#reader[open]){overflow:hidden}
 .vehicle-actions{display:flex;align-items:center;gap:8px;flex:none}
 .vehicle-kakao{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;padding:13px 18px;background:#fee500;color:#191600;font-size:1rem;font-weight:800;letter-spacing:-.03em;line-height:1.2;white-space:nowrap;text-decoration:none}
 .vehicle-kakao:hover{background:#f5dc00}
-.vehicle-kakao svg{flex:none;width:22px;height:15px}
+.vehicle-kakao svg{flex:none;width:19px;height:19px}
 .vehicle-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:26px;padding:24px 26px 0}
 .vehicle-gallery{min-width:0}
 .vehicle-stage{position:relative;aspect-ratio:4/3;background:#111f34;border-radius:13px;overflow:hidden;touch-action:pan-y pinch-zoom}
@@ -125,7 +125,7 @@ body:has(#reader[open]){overflow:hidden}
  .vehicle-bottom{flex-wrap:wrap;gap:8px}
  .vehicle-actions{flex:1 1 100%}
  .vehicle-actions .apply,.vehicle-actions .vehicle-kakao{flex:1 1 0;padding:12px 8px;font-size:.95rem;min-width:0}
- .vehicle-kakao svg{width:19px;height:13px}
+ .vehicle-kakao svg{width:18px;height:18px}
 }
 
 header nav .lease-link{color:#83c1ff}

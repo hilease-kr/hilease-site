@@ -4,7 +4,7 @@
  if (!list) return;
  const check = document.querySelector('#check');
  const fine = document.querySelector('#stock .fine');
- const CONSULT = 'https://hilease-consultation.blackpetal131072.chatgpt.site/mobile/consult';
+ const CONSULT = 'https://hilease-consultation.hi-lease.chatgpt.site/mobile/consult';
  const incoming = new URLSearchParams(location.search);
  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
  const nf = n => Number(n).toLocaleString('ko-KR');
